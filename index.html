@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBB Shop - Réductions et Bons Plans</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(-45deg, #ff7e5f, #feb47b, #ff6a00, #ffc371);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes blinkEye {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    .wolf-blink {
+      animation: blinkEye 5s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes shine {
+      0% { background-position: -200%; }
+      100% { background-position: 200%; }
+    }
+
+    .shine-button {
+      background: linear-gradient(90deg, #ff0000, #ffffff, #ff0000);
+      background-size: 200% auto;
+      animation: shine 3s linear infinite;
+    }
+
+    @keyframes fadeInText {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .fade-text {
+      animation: fadeInText 2s ease forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 text-center">
+  <header class="mb-6">
+    <h1 class="text-5xl font-extrabold text-white mb-2 fade-text">🐺 SBB Shop</h1>
+    <p class="text-lg text-gray-100 fade-text" style="animation-delay: 0.5s;">Ton loup commerçant préféré avec des réductions de folie !</p>
+  </header>
+
+  <main class="flex flex-col items-center">
+    <img src="A_cartoon-style_digital_illustration_features_an_a.png" alt="Loup SBB Shop" class="rounded-2xl shadow-2xl mb-6 max-w-md wolf-blink">
+
+    <audio id="cashSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_b8b4e6d066.mp3?filename=cash-register-click-102188.mp3" preload="auto"></audio>
+
+    <a href="https://lootbar.gg/shop/SBBShop" target="_blank" id="promoButton" class="shine-button hover:scale-110 transition-transform text-white text-lg font-semibold py-3 px-6 rounded-xl shadow-lg">
+      Découvrir les offres sur Lootbar.gg
+    </a>
+  </main>
+
+  <footer class="mt-10 text-gray-200 text-sm">
+    © 2025 SBB Shop - Tous droits réservés.
+  </footer>
+
+  <script>
+    const button = document.getElementById('promoButton');
+    const sound = document.getElementById('cashSound');
+    button.addEventListener('mouseenter', () => {
+      sound.currentTime = 0;
+      sound.play();
+    });
+  </script>
+</body>
+</html>
